@@ -1,0 +1,177 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MathGame.MainPage">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="30,20"
+                             Spacing="18"
+                             MaximumWidthRequest="500">
+
+            <Label Text="Desafio Matemático"
+                   FontSize="32"
+                   HorizontalOptions="Center"/>
+
+            <Image Source="mathlogo.png"
+                   HeightRequest="120"
+                   Aspect="AspectFit"
+                   HorizontalOptions="Center"/>
+
+            <Label Text="Escolha o nível:"
+                   FontSize="18"/>
+
+            <Picker x:Name="seletorNivel"
+                    Title="Selecione o nível"
+                    SelectedIndex="0">
+
+                <Picker.Items>
+                    <x:String>Fácil (1 até 10)</x:String>
+                    <x:String>Médio (1 até 50)</x:String>
+                    <x:String>Difícil (1 até 100)</x:String>
+                </Picker.Items>
+
+            </Picker>
+
+            <Label Text="Escolha as operações:"
+                   FontSize="18"/>
+
+            <Grid ColumnDefinitions="*,*"
+                  RowDefinitions="Auto,Auto">
+
+                <HorizontalStackLayout Grid.Row="0"
+                                       Grid.Column="0">
+
+                    <CheckBox x:Name="caixaAdicao"
+                              IsChecked="True"/>
+
+                    <Label Text="Adição"
+                           VerticalOptions="Center"/>
+
+                </HorizontalStackLayout>
+
+                <HorizontalStackLayout Grid.Row="0"
+                                       Grid.Column="1">
+
+                    <CheckBox x:Name="caixaSubtracao"
+                              IsChecked="True"/>
+
+                    <Label Text="Subtração"
+                           VerticalOptions="Center"/>
+
+                </HorizontalStackLayout>
+
+                <HorizontalStackLayout Grid.Row="1"
+                                       Grid.Column="0">
+
+                    <CheckBox x:Name="caixaMultiplicacao"
+                              IsChecked="True"/>
+
+                    <Label Text="Multiplicação"
+                           VerticalOptions="Center"/>
+
+                </HorizontalStackLayout>
+
+                <HorizontalStackLayout Grid.Row="1"
+                                       Grid.Column="1">
+
+                    <CheckBox x:Name="caixaDivisao"
+                              IsChecked="True"/>
+
+                    <Label Text="Divisão"
+                           VerticalOptions="Center"/>
+
+                </HorizontalStackLayout>
+
+            </Grid>
+
+            <Button x:Name="botaoIniciar"
+                    Text="Iniciar Partida"
+                    Clicked="AoClicarIniciar"/>
+
+            <Label x:Name="textoQuestao"
+                   Text="Questão 0 de 10"
+                   FontSize="18"
+                   HorizontalOptions="Center"/>
+
+            <ProgressBar x:Name="barraProgressoPartida"
+                         Progress="0"
+                         ProgressColor="Blue"/>
+
+            <HorizontalStackLayout HorizontalOptions="Center"
+                                   Spacing="20">
+
+                <Label x:Name="textoTempo"
+                       Text="Tempo: 30"
+                       FontSize="20"
+                       TextColor="Green"/>
+
+                <Label x:Name="textoPontos"
+                       Text="Pontos: 0"
+                       FontSize="20"/>
+
+            </HorizontalStackLayout>
+
+            <ProgressBar x:Name="barraTempo"
+                         Progress="1"
+                         ProgressColor="Green"/>
+
+            <Label Text="Resolva o desafio:"
+                   FontSize="18"
+                   HorizontalOptions="Center"/>
+
+            <HorizontalStackLayout Spacing="10"
+                                   HorizontalOptions="Center">
+
+                <Label x:Name="textoNumero1"
+                       FontSize="30"
+                       Text="0"/>
+
+                <Label x:Name="textoOperacao"
+                       FontSize="30"
+                       Text="+"/>
+
+                <Label x:Name="textoNumero2"
+                       FontSize="30"
+                       Text="0"/>
+
+            </HorizontalStackLayout>
+
+            <Entry x:Name="entradaResposta"
+                   Placeholder="Digite a resposta aqui..."
+                   Keyboard="Numeric"
+                   TextChanged="AoMudarResposta"/>
+
+            <Button x:Name="botaoConferir"
+                    Text="Conferir Resultado"
+                    Clicked="AoClicarConferir"
+                    IsEnabled="False"/>
+
+            <Label x:Name="textoResultado"
+                   Text="Clique em Iniciar Partida"
+                   FontSize="18"
+                   HorizontalOptions="Center"/>
+
+            <Image x:Name="imagemResultado"
+                   Source="question.png"
+                   HeightRequest="100"
+                   Aspect="AspectFit"
+                   HorizontalOptions="Center"/>
+
+            <HorizontalStackLayout Spacing="20"
+                                   HorizontalOptions="Center">
+
+                <Label x:Name="textoAcertos"
+                       FontSize="20"
+                       Text="Acertos: 0"/>
+
+                <Label x:Name="textoErros"
+                       FontSize="20"
+                       Text="Erros: 0"/>
+
+            </HorizontalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
